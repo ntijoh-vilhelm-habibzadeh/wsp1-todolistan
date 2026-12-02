@@ -1,7 +1,12 @@
 <ul>
-    <% @todos.each do |todos| %>
-        <li>
+<% @todos.each do |todos| %>
+    <li>
+        <a href="/todos/<%= todos["id"]%>">
             <%= todos["name"] %>
-        </li>
-    <% end %>
+        </a>
+        <form class="delete" action="/todos/<%=todos["id"]%>/delete" method="post">
+            <input type="submit" value="Ta bort">
+        </form>
+    </li>
+<% end %>
 </ul>

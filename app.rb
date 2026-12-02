@@ -17,8 +17,17 @@ class App < Sinatra::Base
     end
 
     get '/todos/:id' do |id|
-        @todo = db.execute('SELECT * FROM todos WHERE id=?, id').first
+        @todo = db.execute('SELECT * FROM todos WHERE id=?', id).first
         ap @todo
         erb(:'todos/show')
+    end
+
+    get '/todos/new' do
+        erb(:"todos/new")
+    end
+
+    post '/todos/:id/delete' do |id|
+        db.execute("DELETE FROM todos WHERE id =?", id)
+        redirect("/todos")
     end
 end
